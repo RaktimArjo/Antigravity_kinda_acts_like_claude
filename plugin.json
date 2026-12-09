@@ -3,7 +3,12 @@
   "displayName": "Autonomous Engineer",
   "version": "1.0.0",
   "description": "Transforms Antigravity into an autonomous, terminal-capable senior software engineer with a disciplined 6-phase workflow, specialist subagents, debugging and security runbooks, and verified reporting.",
+  "author": {
+    "name": "Raktim Arjo",
+    "url": "https://github.com/RaktimArjo"
+  },
   "logo": "assets/logo.svg",
+  "homepage": "https://github.com/RaktimArjo/Antigravity_kinda_acts_like_claude",
   "repository": "https://github.com/RaktimArjo/Antigravity_kinda_acts_like_claude",
   "suggestedPrompts": [
     "Investigate the architecture of this repository and map the key modules and test commands",

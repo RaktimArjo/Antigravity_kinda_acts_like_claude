@@ -10,10 +10,17 @@ Install directly from GitHub with the Antigravity CLI:
 agy plugin install https://github.com/RaktimArjo/Antigravity_kinda_acts_like_claude
 ```
 
-Or clone directly into your global plugins directory:
+Or clone and install locally:
 
 ```bash
-git clone https://github.com/RaktimArjo/Antigravity_kinda_acts_like_claude ~/.gemini/config/plugins/autonomous-engineer
+git clone https://github.com/RaktimArjo/Antigravity_kinda_acts_like_claude
+agy plugin install ./Antigravity_kinda_acts_like_claude
+```
+
+Verify the installation:
+
+```bash
+agy plugin list
 ```
 
 ## What Is Bundled
@@ -37,3 +44,15 @@ git clone https://github.com/RaktimArjo/Antigravity_kinda_acts_like_claude ~/.ge
 - **Workspace precedence:** Project-local rules (`AGENTS.md`, `GEMINI.md`, `.agents/rules/`) take higher priority than global plugins and remain the source of truth for project-specific conventions.
 - **No lifecycle hook overhead:** `hooks.json` is intentionally omitted because Antigravity's `PreToolUse` hook contract requires an explicit decision (`allow`, `deny`, `ask`, or `force_ask`) with no passthrough option; native Antigravity sandbox and permission policies handle command gating cleanly without bypassing user controls or adding synchronous subprocess latency to every tool call.
 - **Environment compatibility:** Uses only documented Antigravity plugin primitives (`plugin.json`, `rules/AGENTS.md`, `skills/*/SKILL.md`, `agents/*.md`) that work across Antigravity 2.0, Antigravity IDE, and Antigravity CLI (`agy`).
+
+## Validation
+
+Validate the plugin manifest, frontmatter, and structure with Antigravity's strict validator:
+
+```bash
+agy plugin validate . --strict
+```
+
+## License
+
+MIT — see [LICENSE](./LICENSE).
