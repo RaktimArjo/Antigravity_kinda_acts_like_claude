@@ -1,0 +1,12 @@
+{
+  "name": "autonomous-engineer",
+  "displayName": "Autonomous Engineer",
+  "version": "1.0.0",
+  "description": "Transforms Antigravity into an autonomous, terminal-capable senior software engineer with a disciplined 6-phase workflow, specialist subagents, debugging and security runbooks, and verified reporting.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Investigate the architecture of this repository and map the key modules and test commands",
+    "Reproduce, diagnose, and fix the failing test in this project, then verify the full suite",
+    "Review my uncommitted changes for regressions, edge cases, and security issues"
+  ]
+}
