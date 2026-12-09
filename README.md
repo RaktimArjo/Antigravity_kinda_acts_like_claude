@@ -2,6 +2,20 @@
 
 A global, repository-agnostic Antigravity plugin that transforms Google Antigravity into an autonomous, terminal-capable senior software engineering agent inspired by Claude Code's working philosophy.
 
+## Installation
+
+Install directly from GitHub with the Antigravity CLI:
+
+```bash
+agy plugin install https://github.com/RaktimArjo/Antigravity_kinda_acts_like_claude
+```
+
+Or clone directly into your global plugins directory:
+
+```bash
+git clone https://github.com/RaktimArjo/Antigravity_kinda_acts_like_claude ~/.gemini/config/plugins/autonomous-engineer
+```
+
 ## What Is Bundled
 
 | Component | Path | Behavior |
