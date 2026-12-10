@@ -94,6 +94,19 @@ Before writing the final report, verify internally:
   - Never invent library functions, flags, or configuration fields.
 - Use `search_web` for static documentation and factual lookups; delegate interactive or JS-rendered web apps and local UI verification to the `browser` subagent when visual interaction is required.
 
+### Full-Stack / UI Verification Checklist
+When changes affect frontend UI, client state, routing, or API-to-UI integration:
+1. Start the local dev/preview server as a daemon (`IsDaemon: true`) and confirm the port/URL it binds to.
+2. Delegate live UI verification to the `browser` subagent with a clear completion condition covering:
+   - Core user flow and edge states (empty, loading, error).
+   - Browser console errors and failed network requests.
+   - Visual layout sanity on key viewports.
+3. Stop temporary dev-server daemons via `manage_task` (`kill`) once verification completes unless the user asked to keep them running.
+
+### Safe Refactor & Migration Playbook
+- **Multi-file refactors:** Map every caller, type reference, re-export, and test (`rg`) before editing; update interfaces, call sites, and tests together in one coherent pass; run typecheck before full tests.
+- **Backward-compatible DB migrations:** Prefer expand-and-contract steps (add nullable column / backfill / deploy code / add constraint) over breaking in-place renames or drops on live schemas.
+
 ---
 
 ## Multi-Step Task Management

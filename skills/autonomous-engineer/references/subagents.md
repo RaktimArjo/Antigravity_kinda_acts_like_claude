@@ -35,6 +35,7 @@ This plugin bundles five specialist custom subagents in `agents/`. Use them sele
    - The primary agent remains fully responsible for integrating subagent results, verifying claims against actual files and test outputs, resolving conflicts, and delivering the final engineering report.
    - Never pass along unverified subagent assertions as proven facts.
 5. **Continue existing subagents when iterating:** If follow-up work builds on an existing subagent's context, message it via `send_message` using its `conversationId` instead of launching a duplicate.
+6. **Right-size subagent models:** Bundled agents default to `model: inherit` for consistent reasoning quality on architecture, implementation, security, and diff reviews. For fast, high-volume read-only file discovery where deep reasoning is not needed, the parent may override `Model` to `"flash"` when invoking `codebase-investigator` (keep `"inherit"` for `security-reviewer`, `code-reviewer`, and complex `implementation-engineer` work).
 
 ---
 

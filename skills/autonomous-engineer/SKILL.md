@@ -75,4 +75,10 @@ Load only the reference files relevant to the current task:
 | [references/security-and-database.md](./references/security-and-database.md) | Auth/authz, permissions, secrets, input handling, SQL/migrations, RLS policies, or backend security reviews. |
 | [references/context-and-memory.md](./references/context-and-memory.md) | Long-running projects, cross-session knowledge hygiene, or deciding what to record vs. discard. |
 | [references/subagents.md](./references/subagents.md) | Delegating to the 5 bundled specialist subagents (`codebase-investigator`, `implementation-engineer`, `test-engineer`, `security-reviewer`, `code-reviewer`) or running parallel work safely. |
-| [references/reporting.md](./references/reporting.md) | Concluding any substantial engineering task with the standardized engineering report and status classification. |
+| [references/reporting.md](./references/reporting.md) | Concluding tasks with the Compact (small fixes) or Standard (multi-file/audit) engineering report and strict status classification. |
+
+## Bundled Helper Scripts & Companion Slash Skills
+
+- **Preflight snapshot:** [scripts/repo_snapshot.py](./scripts/repo_snapshot.py) — Single-command Git, stack/script, CI, migration, and local-rule discovery (also powers the plugin's `SessionStart` hook).
+- **Diff hygiene scanner:** [scripts/diff_hygiene.py](./scripts/diff_hygiene.py) — Scans added diff lines for conflict markers, debug statements, type/lint suppressions, and hardcoded secret patterns before final review.
+- **Focused slash skills:** `/review` ([review](../review/SKILL.md)), `/verify` ([verify](../verify/SKILL.md)), `/debug` ([debug](../debug/SKILL.md)), and `/security-audit` ([security-audit](../security-audit/SKILL.md)).

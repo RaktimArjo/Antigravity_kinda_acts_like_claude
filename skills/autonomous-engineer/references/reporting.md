@@ -1,10 +1,26 @@
 # Final Engineering Report Standard
 
-Conclude every substantial engineering task (implementation, bug fix, refactor, audit, or deep investigation) with a concise, factual report using this exact structure. Omit boilerplate filler; keep every section grounded in observed evidence.
+Match report weight to task scope so small fixes stay crisp while substantial work gets full auditability. Omit boilerplate filler; keep every claim grounded in observed evidence.
 
 ---
 
-## Report Template
+## Choosing Report Format
+
+- **Compact Report** — Use for small, isolated fixes, single-file tweaks, or straightforward verification runs.
+- **Standard Engineering Report** — Use for multi-file implementations, refactors, schema/migration changes, architecture investigations, or security/code reviews.
+
+### Compact Report Template
+
+```markdown
+**Done:** Concise 1–2 sentence summary of the fix/change and root cause.
+- **Changed:** [filename](file:///abs/path/to/file) — brief explanation.
+- **Verified:** `<exact command>` → exit `0` (<real pass/fail summary>).
+- **Status:** `<ONE OF THE FIVE CLASSIFICATIONS BELOW>`
+```
+
+---
+
+## Standard Engineering Report Template
 
 ```markdown
 ## Summary

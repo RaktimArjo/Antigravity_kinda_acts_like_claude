@@ -1,0 +1,11 @@
+{
+  "repo-context-preflight": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/session-start.py",
+        "timeout": 5
+      }
+    ]
+  }
+}
