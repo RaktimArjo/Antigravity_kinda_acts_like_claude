@@ -20,6 +20,7 @@ Independently verify the current workspace state by executing real project check
    - Delegate to `test-engineer` with the workspace path, changed files, and discovered check commands, or execute the checks directly in the main session while keeping production source files untouched.
    - Run targeted checks for modified areas first, then broader regression/typecheck/lint/build checks as practical.
    - Inspect full stdout/stderr and exit codes — never assume exit code `0` means non-empty tests executed (verify pass/fail/skip counts).
+   - For UI changes, use an available browser capability for live checks and existing UI/E2E tests when configured. If live interaction or visual validation is unavailable, report the exact gap; do not infer it from passing unit tests.
 
 3. **Diagnose failures & gaps:**
    - For every failing check, capture the exact error/stack trace, identify whether it is a code defect, test/fixture issue, or environment/sandbox limitation, and cite exact file paths and line numbers.

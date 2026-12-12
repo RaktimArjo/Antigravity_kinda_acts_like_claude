@@ -14,7 +14,7 @@ This plugin bundles five specialist custom subagents in `agents/`. Use them sele
 | `security-reviewer` | Read-only (`read_file`, read-only `run_command`, `search_web`) | Auditing auth/authz, permissions, RLS/database security, input handling, and secret exposure; separating confirmed findings from theoretical concerns. |
 | `code-reviewer` | Read-only (`read_file`, read-only `run_command`) | Reviewing final diffs for correctness, architectural consistency, unintended edits, missing tests, and edge cases. |
 
-*(Built-in Antigravity subagents `research` and `browser` remain available as well; use `browser` for interactive UI/web verification.)*
+*Other platform capabilities, including browser and research tools, are surface-dependent and are not bundled. Confirm availability before use.*
 
 ---
 
@@ -35,7 +35,7 @@ This plugin bundles five specialist custom subagents in `agents/`. Use them sele
    - The primary agent remains fully responsible for integrating subagent results, verifying claims against actual files and test outputs, resolving conflicts, and delivering the final engineering report.
    - Never pass along unverified subagent assertions as proven facts.
 5. **Continue existing subagents when iterating:** If follow-up work builds on an existing subagent's context, message it via `send_message` using its `conversationId` instead of launching a duplicate.
-6. **Right-size subagent models:** Bundled agents default to `model: inherit` for consistent reasoning quality on architecture, implementation, security, and diff reviews. For fast, high-volume read-only file discovery where deep reasoning is not needed, the parent may override `Model` to `"flash"` when invoking `codebase-investigator` (keep `"inherit"` for `security-reviewer`, `code-reviewer`, and complex `implementation-engineer` work).
+6. **Right-size subagent models:** Bundled agents default to `model: inherit` for consistent reasoning quality on architecture, implementation, security, and diff reviews. Do not assume an invocation-level override or hardcode model names. Only use a user-selected override if the current surface explicitly supports it; otherwise allow the agent to inherit.
 
 ---
 

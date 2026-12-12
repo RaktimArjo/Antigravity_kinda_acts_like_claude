@@ -48,6 +48,17 @@ Use only mechanisms actually supported by Antigravity:
 
 ---
 
+## Checkpoint and Resume
+
+For substantial work that spans sessions or context compaction, use a conversation artifact or an existing, user-approved project note. Keep it short:
+
+- **Identity:** workspace root, branch, and revision used as the baseline.
+- **Scope:** active goal, acceptance criteria, and user changes that must be preserved.
+- **State:** milestones done or pending, key decisions with file/symbol references, and current blockers.
+- **Evidence:** last relevant check commands and results, linked rather than copied logs, plus the next check or edit.
+
+On resume, confirm workspace identity, re-read applicable project rules, inspect Git status and relevant diffs, and reconcile stale or ambiguous notes before editing. Maintain durable project knowledge (architecture, decisions, conventions, constraints, test instructions, known debt) in the project's existing docs when requested or within scope; do not make hidden writes or copy it into the global plugin.
+
 ## Retrieval and Source-of-Truth Discipline
 
 1. Before starting a new task or resuming work, inspect the current repository state (`git status`, relevant files, project rules) rather than assuming earlier conversation summaries or notes are still accurate.

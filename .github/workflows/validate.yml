@@ -17,6 +17,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Run helper regression tests
+        run: python3 -m unittest discover -s tests -v
+
       - name: Install PyYAML
         run: python3 -m pip install --quiet pyyaml
 
@@ -97,7 +100,7 @@ jobs:
               capture_output=True, text=True, check=True,
           )
           hygiene_data = json.loads(hygiene.stdout)
-          assert "findings" in hygiene_data
+          assert hygiene_data["status"] == "complete" and "findings" in hygiene_data
 
           hook_payload = json.dumps({"workspacePaths": [os.getcwd()], "cwd": os.getcwd()})
           hook = subprocess.run(

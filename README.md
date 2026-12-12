@@ -31,7 +31,7 @@ agy plugin list
 | **Global Operating Rule** | `rules/AGENTS.md` | Always active while the plugin is enabled. Sets the core engineering identity, safety boundaries, and triggers the skill for engineering tasks. |
 | **Main Skill & Scripts** | `skills/autonomous-engineer/` | Progressive-disclosure 6-phase workflow (`SKILL.md`), 6 modular runbooks (`references/*.md`), and zero-dependency helper scripts (`scripts/repo_snapshot.py`, `scripts/diff_hygiene.py`). |
 | **Slash-Command Skills** | `skills/{review,verify,debug,security-audit}/SKILL.md` | Focused slash commands (`/review`, `/verify`, `/debug`, `/security-audit`) that orchestrate the bundled scripts and specialist subagents on demand. |
-| **SessionStart Hook** | `hooks.json`, `hooks/session-start.py` | Runs once at conversation startup to inject a compact Git, stack/script, CI, migration, and local-rule snapshot with zero per-tool-call latency. |
+| **SessionStart Hook** | `hooks.json`, `hooks/session-start.py` | Runs once at conversation startup to inject bounded Git, stack/script, CI, migration, and local-rule snapshots for up to four workspace roots. |
 | **Specialist Subagents** | `agents/*.md` | Five scoped custom subagents: `codebase-investigator`, `implementation-engineer`, `test-engineer`, `security-reviewer`, and `code-reviewer`. |
 
 ## Activation and Usage
@@ -39,7 +39,7 @@ agy plugin list
 - **Automatic while enabled:** `rules/AGENTS.md` is loaded automatically across every workspace whenever this plugin is enabled, and the `SessionStart` hook preloads a compact repo snapshot at the start of each session.
 - **Slash-command invocation:**
   - `/autonomous-engineer` — Full 6-phase engineering workflow for features, refactors, and investigations.
-  - `/review` — Runs `diff_hygiene.py` plus parallel `code-reviewer` and `security-reviewer` passes on uncommitted changes or a branch diff.
+  - `/review` — Scans staged, unstaged and non-ignored untracked changes by default, or the focused staged/branch scope when requested, plus specialist review where available.
   - `/verify` — Dispatches `test-engineer` to discover and run real tests, type checks, linters, and builds.
   - `/debug` — Runs the 9-step reproduce → trace → hypothesis → minimal fix → verify debugging protocol.
   - `/security-audit` — Runs a read-only auth, permissions, RLS/SQL migration, and secrets audit with explicit verification depth.
@@ -65,8 +65,22 @@ agy plugin list
 ## Design Notes and Platform Scope
 
 - **Workspace precedence:** Project-local rules (`AGENTS.md`, `GEMINI.md`, `.agents/rules/`) take higher priority than global plugins and remain the source of truth for project-specific conventions.
-- **Zero per-tool-call hook overhead:** Only `SessionStart` is registered in `hooks.json` (runs once per session and fails open with `{}` on non-repo directories). `PreToolUse` hooks are intentionally omitted because Antigravity's `PreToolUse` contract requires an explicit decision (`allow`, `deny`, `ask`, or `force_ask`) with no passthrough option; native Antigravity sandbox and permission policies handle command gating cleanly without adding latency to every tool call.
+- **Zero per-tool-call hook overhead:** Only `SessionStart` is registered in `hooks.json` (runs once per session; skips roots with no project signal and reports unavailable Git status as unknown). `PreToolUse` hooks are intentionally omitted because Antigravity's `PreToolUse` contract requires an explicit decision (`allow`, `deny`, `ask`, or `force_ask`) with no passthrough option; native Antigravity sandbox and permission policies handle command gating cleanly without adding latency to every tool call.
 - **Environment compatibility:** Uses only documented Antigravity plugin primitives (`plugin.json`, `hooks.json`, `rules/AGENTS.md`, `skills/*/SKILL.md`, `agents/*.md`) that work across Antigravity 2.0, Antigravity IDE, and Antigravity CLI (`agy`).
+
+## Helper behavior
+
+`diff_hygiene.py` is a heuristic, not a security scanner. From the plugin checkout:
+
+```bash
+python3 skills/autonomous-engineer/scripts/diff_hygiene.py . --worktree --json
+python3 skills/autonomous-engineer/scripts/diff_hygiene.py . --staged --json
+python3 skills/autonomous-engineer/scripts/diff_hygiene.py . --base main --json
+```
+
+With no scope flag the CLI keeps its original unstaged-only behavior. The three flags are mutually exclusive. The scanner inspects added text from Git patches and non-ignored untracked UTF-8 regular files (up to 250 files and 1 MiB per file). It does not scan tracked binary contents, submodule contents, ignored files, or history outside the requested diff. JSON reports `status`, `scopesChecked`, `findings`, `errors`, and `skipped`; findings include scope and location, not matched values. Exit `0` means the scan completed, not that findings are absent; `--strict` returns `1` for high-severity findings, and exit `2` means incomplete coverage or an error. Review may use an already available, properly redacted secret scanner separately.
+
+Live browser verification is capability-dependent. If unavailable, the plugin uses existing UI/E2E checks when possible and reports what still needs a live or visual check.
 
 ## Validation
 
@@ -74,7 +88,10 @@ Validate the plugin manifest, frontmatter, and structure with Antigravity's stri
 
 ```bash
 agy plugin validate . --strict
+python3 -m unittest discover -s tests -v
 ```
+
+The validator checks loader compatibility, not live hook or agent behavior. See the [evaluation harness](./benchmarks/README.md) for comparing agent behavior across plugin versions.
 
 ## License
 

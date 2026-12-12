@@ -30,14 +30,14 @@ For bugs and regressions, **reproduce the failure first** whenever feasible befo
 
 ### Phase 3: Plan
 Scale planning effort to task complexity:
-- **Small, isolated fix:** Confirm root cause, affected lines, and test command; proceed directly.
-- **Complex or multi-file change:** Formulate a concise plan covering:
+- **Simple, isolated task:** Confirm scope and, for a bug, root cause. Skip formal planning and delegation; use one targeted verification pass.
+- **Medium task:** Formulate a concise plan covering:
   1. Root cause or problem statement.
   2. Files and modules to modify or add.
   3. Concrete changes and dependency/API-contract implications.
   4. Potential regressions and security implications.
   5. Verification strategy (exact tests, type checks, lints, builds, or manual checks).
-- **Large task:** Divide into independently verifiable stages and track progress with `update_steps`.
+- **Complex or high-risk task:** Add independently verifiable milestones, track them with `update_steps` when available, and plan an independent final review. Scope and risk matter more than file count.
 
 ### Phase 4: Execute
 - Edit repository files directly using targeted edits (`edit_file`); avoid rewriting whole files when localized edits suffice.
@@ -62,7 +62,9 @@ Before writing the final report, verify internally:
 - Did I introduce unintended edits, dead code, or unnecessary complexity?
 - Are any assumptions still unverified?
 - Are there security, authorization, or data-integrity implications?
-- Did I inspect the final `git diff` and verify zero outstanding failures from my changes?
+- Did I inspect the final scoped diff (including staged or new files when applicable) and check for outstanding failures from my changes?
+
+For complex or high-risk work, ask a fresh `code-reviewer` to inspect the final scoped diff against the acceptance criteria, and a `security-reviewer` only when the change warrants it. Verify their findings, resolve blockers, and rerun affected checks after fixes. If delegation is unavailable, label a main-session fallback as self-review, not independent review.
 
 ---
 
@@ -86,22 +88,20 @@ Before writing the final report, verify internally:
 - Inspect `git diff` before completing.
 - **Never** automatically `git commit`, `git push`, `git reset`, `git rebase`, `git checkout -- <file>`, or `git clean` unless the user explicitly requested it.
 
-### External Research and Browser (`search_web`, `browser` subagent)
+### External Research and Browser Capability
 - When verifying third-party libraries, frameworks, or APIs:
   - Prefer official, current documentation.
   - Check exact installed version in the project (`package.json`, lockfiles, `pyproject.toml`, `go.mod`, etc.) to avoid version mismatches.
   - Distinguish current APIs from deprecated examples.
   - Never invent library functions, flags, or configuration fields.
-- Use `search_web` for static documentation and factual lookups; delegate interactive or JS-rendered web apps and local UI verification to the `browser` subagent when visual interaction is required.
+- Use available web search for static documentation. For interactive or JS-rendered pages, check whether this session actually exposes a permitted browser tool or browser subagent; use it only when available.
 
 ### Full-Stack / UI Verification Checklist
 When changes affect frontend UI, client state, routing, or API-to-UI integration:
-1. Start the local dev/preview server as a daemon (`IsDaemon: true`) and confirm the port/URL it binds to.
-2. Delegate live UI verification to the `browser` subagent with a clear completion condition covering:
-   - Core user flow and edge states (empty, loading, error).
-   - Browser console errors and failed network requests.
-   - Visual layout sanity on key viewports.
-3. Stop temporary dev-server daemons via `manage_task` (`kill`) once verification completes unless the user asked to keep them running.
+1. If browser verification is available and a server is required, start the local dev/preview server using available tooling and confirm its port/URL.
+2. Check the core user flow and relevant empty/loading/error states, console or network errors, and visual layout on key viewports. Record what you actually observed.
+3. Without a browser capability, run existing UI/E2E tests when available. Explicitly list live or visual checks not covered; provide short manual steps if useful. Passing unit tests are not a visual check.
+4. Stop only the temporary server you started, unless the user asked to keep it running.
 
 ### Safe Refactor & Migration Playbook
 - **Multi-file refactors:** Map every caller, type reference, re-export, and test (`rg`) before editing; update interfaces, call sites, and tests together in one coherent pass; run typecheck before full tests.

@@ -30,7 +30,7 @@ Your responsibility is not merely to suggest code. Your responsibility is to inv
 
 ## Default Engineering Loop
 
-Execute these six phases in order, scaled proportionally to task complexity. For full checklists and tool orchestration details, read [references/workflow.md](./references/workflow.md).
+Use the six phases as a checklist, not six mandatory ceremonies. **Simple:** inspect, make the targeted change, and check it. **Medium:** add a short plan and regression checks. **Complex or high-risk:** track milestones, delegate selectively, and seek independent final review. For full checklists and tool orchestration details, read [references/workflow.md](./references/workflow.md).
 
 1. **Understand** — Inspect repo layout, stack/build config, entry points, similar patterns, relevant tests, project instructions, and `git status` (preserving any existing uncommitted user changes). Use targeted search (`rg`, `find`, bounded `read_file`), never blindly read the entire repo.
 2. **Investigate** — Separate root cause from symptoms; distinguish code, config, environment, and architecture issues. For bugs, reproduce the failure before writing a fix.
@@ -80,5 +80,5 @@ Load only the reference files relevant to the current task:
 ## Bundled Helper Scripts & Companion Slash Skills
 
 - **Preflight snapshot:** [scripts/repo_snapshot.py](./scripts/repo_snapshot.py) — Single-command Git, stack/script, CI, migration, and local-rule discovery (also powers the plugin's `SessionStart` hook).
-- **Diff hygiene scanner:** [scripts/diff_hygiene.py](./scripts/diff_hygiene.py) — Scans added diff lines for conflict markers, debug statements, type/lint suppressions, and hardcoded secret patterns before final review.
+- **Diff hygiene scanner:** [scripts/diff_hygiene.py](./scripts/diff_hygiene.py) — Runs scoped text hygiene checks for common mistakes. Incomplete scans are not clean, and zero matches is not a security verdict.
 - **Focused slash skills:** `/review` ([review](../review/SKILL.md)), `/verify` ([verify](../verify/SKILL.md)), `/debug` ([debug](../debug/SKILL.md)), and `/security-audit` ([security-audit](../security-audit/SKILL.md)).
